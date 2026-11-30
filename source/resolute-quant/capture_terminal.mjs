@@ -89,6 +89,20 @@ async function main() {
   await shot("pestle-pairs-light");
   await run(`document.querySelector('[data-tv=chart]').click();document.querySelector('.pw-view button[data-v=map]').click();return 1`);
   await theme("dark");
+  // desks: the bot tiles, the book, and the FA tile with a company's revenue
+  const desk = async (preset, name) => {
+    await go("overview", 4000);
+    await run(`document.querySelector('[data-ws="${preset}"]').click();return 1`); await sleep(6000);
+    await shot(name);
+  };
+  await desk("BOTS", "terminal-bots-desk-dark");
+  await desk("BOOK", "terminal-book-desk-dark");
+  await run(`document.getElementById('rqcmd').value='FA ATLAS';document.getElementById('rqgo').click();return 1`); await sleep(6000);
+  await shot("terminal-fa-dark");
+  for (const [hash, name, wait] of [["portfolio", "terminal-portfolio-dark", 9000], ["markets", "terminal-markets-dark", 7000], ["bots", "terminal-bots-page-dark", 9000]]) {
+    await go(hash, wait);
+    await shot(name);
+  }
 }
 
 main().catch((e) => console.error(e)).finally(async () => {

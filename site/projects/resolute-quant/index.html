@@ -339,8 +339,8 @@
 <section id="workspace">
   <p class="eyebrow">09 · Built since</p>
   <h2 class="reveal">From a price screen to a research workspace</h2>
-  <p class="lead reveal">The terminal now has a research workspace with sections for forecasts, models, risk, news, company analysis and data sources. The first three screens below were built in late November and are in review; the four after them came earlier.</p>
-  <div class="note reveal"><strong>How these were made.</strong> Each screenshot runs the terminal's own front end on prices generated from a seeded random walk, for fictional companies, with invented documents and simulated country figures. Panels that need saved research results show invented placeholders, or say they are unavailable. A banner marks every screen. None of it is real market data or a real model result.</div>
+  <p class="lead reveal">The terminal now has a research workspace with sections for forecasts, models, risk, news, company analysis and data sources. The first three screens below were built in late November and are in review; the five after them show the bots, the paper desk, the portfolio, company revenue and the watchlist; the last four came earlier.</p>
+  <div class="note reveal"><strong>How these were made.</strong> Each screenshot runs the terminal's own front end on prices generated from a seeded random walk, for fictional companies, with invented documents, paper trades, statements and simulated country figures. The paper trades went through the terminal's own paper desk and risk engine. Panels that need saved research results show invented placeholders, or say they are unavailable. A banner marks every screen. None of it is real market data or a real model result.</div>
 
   <figure class="rq-shot reveal">
     <div class="rq-frame">
@@ -388,6 +388,76 @@
     </figcaption>
   </figure>
 
+  <figure class="rq-shot reveal">
+    <div class="rq-frame">
+      <img loading="lazy" src="../../assets/img/rq/terminal-bots-desk-dark.webp" width="1600" height="1000" alt="The BOTS desk with simulated data: the bot pipeline, the bot profit and loss tile, every paper buy and sell, a price chart with fill markers, the event tape and working orders.">
+    </div>
+    <figcaption>
+      <h3>Bot tiles</h3>
+      <p>One desk layout for the bots: six tiles that each answer one question.</p>
+      <ul class="rq-list">
+        <li><b>Bot pipeline.</b> The signal, analyst, portfolio and execution desks and the manager, each with its model, key and record. The AI desks stay off until the data provider approves in writing.</li>
+        <li><b>Bot P&L.</b> Realised and unrealised profit from the paper ledger, valued at stored closes, for today, a week, a month or all of it.</li>
+        <li><b>Buys and sells.</b> Every paper fill joined to its order, and marked on the price chart.</li>
+        <li><b>Event tape.</b> Every line the ledger recorded: the risk engine's approval, the order, the fill.</li>
+      </ul>
+    </figcaption>
+  </figure>
+  <figure class="rq-shot reveal">
+    <div class="rq-frame">
+      <img loading="lazy" src="../../assets/img/rq/terminal-bots-page-dark.webp" width="1600" height="1000" alt="The Bots page with simulated data: the paper trading desk's equity, buying power, exposure and open positions, the five bot desks switched off, an order ticket and a kill switch.">
+    </div>
+    <figcaption>
+      <h3>The paper trading desk</h3>
+      <p>Where the bots and my own paper orders share one account and one set of limits.</p>
+      <ul class="rq-list">
+        <li><b>Paper only.</b> A mock broker on my own computer. No order can reach a real broker.</li>
+        <li><b>One risk engine.</b> Manual orders go through the same checks as the bots: position size, total exposure, daily loss and drawdown.</li>
+        <li><b>A kill switch.</b> One button stops every order, and the ledger records who pressed it.</li>
+      </ul>
+    </figcaption>
+  </figure>
+  <figure class="rq-shot reveal">
+    <div class="rq-frame">
+      <img loading="lazy" src="../../assets/img/rq/terminal-portfolio-dark.webp" width="1600" height="1000" alt="The Portfolio page with simulated data: net asset value, cash, unrealised and realised profit, day change, maximum drawdown and beta, a heat map of holdings and an allocation ring by industry.">
+    </div>
+    <figcaption>
+      <h3>Portfolio</h3>
+      <p>The paper ledger read as a portfolio. It never places or changes an order.</p>
+      <ul class="rq-list">
+        <li><b>The numbers that matter.</b> Net asset value, cash, unrealised and realised profit, the day's change, maximum drawdown, and beta against an equal-weight benchmark.</li>
+        <li><b>Holdings and allocation.</b> A heat map of holdings by day change, profit or size, and an allocation ring by industry.</li>
+        <li><b>Checked.</b> The ledger's hash chain is verified each time, and the page says so.</li>
+      </ul>
+    </figcaption>
+  </figure>
+  <figure class="rq-shot reveal">
+    <div class="rq-frame">
+      <img loading="lazy" src="../../assets/img/rq/terminal-fa-dark.webp" width="1600" height="1000" alt="The financial analysis tile with invented statements: ten years of revenue as bars, and the income statement with growth.">
+    </div>
+    <figcaption>
+      <h3>Company revenue and statements</h3>
+      <p>Financial analysis: the company's own figures as filed with the SEC.</p>
+      <ul class="rq-list">
+        <li><b>Ten years or eight quarters.</b> Income statement, balance sheet, cash flow and ratios, with the chosen line charted.</li>
+        <li><b>Nothing estimated.</b> A line the company doesn't report shows a dash. Figures worked out from reported ones are ringed and say how.</li>
+        <li><b>Invented here.</b> The statements in this screenshot belong to a fictional company.</li>
+      </ul>
+    </figcaption>
+  </figure>
+  <figure class="rq-shot reveal">
+    <div class="rq-frame">
+      <img loading="lazy" src="../../assets/img/rq/terminal-markets-dark.webp" width="1600" height="1000" alt="The Markets page with simulated data: a watchlist of fictional companies with sparklines, a candlestick chart, a company profile and placeholder headlines.">
+    </div>
+    <figcaption>
+      <h3>Watchlist and markets</h3>
+      <p>Many markets at a glance, one in depth.</p>
+      <ul class="rq-list">
+        <li><b>Watchlist.</b> Each company with its price, a sparkline and the day's change, plus a crypto list.</li>
+        <li><b>Chart and profile.</b> Candles at eight timeframes, the session's range and volume, and the company's profile and news.</li>
+      </ul>
+    </figcaption>
+  </figure>
   <figure class="rq-shot reveal">
     <div class="rq-frame">
       <img loading="lazy" src="../../assets/img/rq/workspace-overview.webp" width="1600" height="1000" alt="Workspace screenshot with simulated data: a daily chart with indicators, a readout table, next-day volatility, a live Monte Carlo fan, a regime dial and the bot pipeline.">

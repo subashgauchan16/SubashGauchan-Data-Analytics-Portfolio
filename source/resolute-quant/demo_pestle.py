@@ -156,5 +156,9 @@ def macro(root):
 
 
 # The page's own words name the World Bank; in the demonstration they say the values are simulated instead.
-TEXT_SWAPS = [("World Bank WDI and WGI, CC BY 4.0", "simulated values, not real figures"), ("World Bank figures, yearly", "simulated yearly values"),
+TEXT_SWAPS = [("Alpaca's written approval", "the data provider's written approval"), ("Alpaca approves in writing", "the data provider approves in writing"),
+              ("until Alpaca approves", "until the data provider approves"), ("Alpaca written approval", "the data provider's written approval"),
+              ("reaches Alpaca", "reaches a broker"), ("reach Alpaca", "reach a broker"), ("Alpaca-derived", "provider-derived"),
+              ("Alpaca's written reply", "The data provider's written reply"), ("Alpaca data is local only", "provider data is local only"),
+              ("World Bank WDI and WGI, CC BY 4.0", "simulated values, not real figures"), ("World Bank figures, yearly", "simulated yearly values"),
               ("Reading the World Bank", "Reading the"), ("World Bank", "Simulated"), ("public documents read", "fictional documents read")]
