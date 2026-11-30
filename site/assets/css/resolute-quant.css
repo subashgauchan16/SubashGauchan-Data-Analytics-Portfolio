@@ -36,3 +36,6 @@
 .gm-folio .rqm .rqm-h{font-weight:500;letter-spacing:-.01em;margin:3rem 0 .6rem}
 .gm-folio .rqm-gate b{background:#071013}
 .gm-folio .rqm-steps li,.gm-folio .rqm-node,.gm-folio .rqm-box,.gm-folio .rqm-outcomes li,.gm-folio .rqm-toolrow li{font-size:15px}
+
+/* the dark and light compare (theme-swap.css) */
+.tswap,.tswap-btns{--ts-accent:#e9bd59;--ts-line:rgba(158,228,197,.28);--ts-ink:currentColor;--ts-bg:#000;--ts-font:'Manrope',system-ui,sans-serif}

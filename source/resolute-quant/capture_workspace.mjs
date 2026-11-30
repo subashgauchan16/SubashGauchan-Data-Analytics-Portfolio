@@ -69,8 +69,6 @@ async function main() {
   await shot("workspace-overview");
   await go("risk", 9000);
   await shot("workspace-risk");
-  await go("bots", 9000);
-  await shot("workspace-bots");
   await go("markets", 6000);
   await run(`const i=document.getElementById('cmd');i.value='ATLAS';i.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));await new Promise(r=>setTimeout(r,3000));i.value='1D';i.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));await new Promise(r=>setTimeout(r,3000));return 1`);
   await shot("markets-heikin-ashi");

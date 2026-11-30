@@ -47,8 +47,9 @@ def fill_store(md, sim, companies, cal):
     return closes
 
 
-def trade(paper_desk, closes, cal):
-    """A few weeks of paper orders through the terminal's own desk and risk engine, each on its own (past) day."""
+def trade(paper_desk, closes, cal, before=None):
+    """A few weeks of paper orders through the terminal's own desk and risk engine, each on its own (past) day.
+    before(desk, at_ms, symbol, side, qty, n), if given, runs just before each order (demo_bots writes its replayed desk cycle)."""
     from decimal import Decimal
     real_now, real_close = paper_desk.PaperDesk._now, paper_desk.last_close
     days = sorted({t for series in closes.values() for t, _ in series})
@@ -61,9 +62,11 @@ def trade(paper_desk, closes, cal):
     results = []
     try:
         desk.act({"action": "profile", "profile": PROFILE})
-        for back, symbol, side, qty in ORDERS:
+        for n, (back, symbol, side, qty) in enumerate(ORDERS):
             day = days[-1 - back]
             clock[0] = day + 15 * 3_600_000          # mid-session on that day
+            if before:
+                before(desk, clock[0], symbol, side, qty, n)
             answer, _ = desk.act({"action": "order", "symbol": symbol, "side": side, "qty": qty})
             results.append((symbol, side, qty, answer.get("status"), answer.get("reason")))
     finally:

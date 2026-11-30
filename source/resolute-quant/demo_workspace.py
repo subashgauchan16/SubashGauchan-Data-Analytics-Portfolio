@@ -55,6 +55,7 @@ def guard(event, args):
 
 sys.addaudithook(guard)
 import demo_paper  # noqa: E402  fictional paper book, portfolio and statements (30 Nov 2026)
+import demo_bots  # noqa: E402  simulated BYOK agent desks, no model is called (30 Nov 2026)
 demo_paper.prepare(EMPTY)
 rs._data_folder = lambda: EMPTY
 rs.research_market_folder = lambda: EMPTY / "market"
@@ -76,7 +77,7 @@ STEP = {"1M": 60_000, "5M": 300_000, "15M": 900_000, "1H": 3_600_000}
 
 
 def swapped(text):
-    for old, new in demo_pestle.TEXT_SWAPS + TEXT_SWAPS:
+    for old, new in demo_bots.JS_SWAPS + demo_pestle.TEXT_SWAPS + TEXT_SWAPS:
         text = text.replace(old, new)
     return text
 
@@ -150,7 +151,8 @@ UNAVAILABLE = {"available": False, "reason": "Not part of this simulation: it ne
 demo_paper.fill_store(md, SIM, COMPANIES, CAL)
 import paper_desk  # noqa: E402
 import paper_portfolio  # noqa: E402
-PAPER_ORDERS = demo_paper.trade(paper_desk, {s: [(b['time_ms'], round(b['close'], 2)) for b in SIM.bars(s, '1D')] for s in COMPANIES}, CAL)
+PAPER_ORDERS = demo_paper.trade(paper_desk, {s: [(b['time_ms'], round(b['close'], 2)) for b in SIM.bars(s, '1D')] for s in COMPANIES}, CAL, demo_bots.cycle)
+demo_bots.today(paper_desk.desk, int(time.time() * 1000))
 
 
 def dial(symbol):
@@ -198,7 +200,8 @@ OVERRIDES = {
     "/api/world/macro": lambda q: demo_pestle.macro(ROOT),
     "/api/company/data": lambda q: {"available": False, "reason": "Not part of this simulation: the stored records are real filings."},
     "/api/data/coverage": lambda q: {"available": False, "reason": "Not part of this simulation."},
-    "/api/paper/agents": lambda q: paper_desk.desk.view(),
+    "/api/paper/agents": lambda q: demo_bots.agents(paper_desk.desk.view()),
+    "/api/models/status": lambda q: demo_bots.models_status(),
     "/api/paper/pnl": lambda q: paper_desk.desk.pnl(q.get("range", "all"))[0],
     "/api/paper/trades": lambda q: paper_desk.desk.trades(q.get("symbol", ""), q.get("side", ""))[0],
     "/api/portfolio/view": lambda q: paper_portfolio.view(q.get("range", "ALL").upper(), q.get("bench", "EW").upper(), None, demo_paper.sectors()),
@@ -288,7 +291,11 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == "/api/workspace/riskboard":
             return self.data({"available": False, "reason": "Not part of this simulation: the risk board needs saved 5-minute history."})
         if url.path == "/api/office-log":
-            return self.data({"messages": []})
+            return self.data(json.loads(swapped(json.dumps(demo_bots.office_log(int(time.time() * 1000))))))
+        if url.path == "/api/workspace/office":
+            answer, status = space.handle(url.path, query)
+            answer = demo_bots.office(answer, int(time.time() * 1000), paper_desk.desk.view()["desk_calls"])
+            return self.data(json.loads(swapped(json.dumps(answer, default=str))), status=status)
         if url.path in OVERRIDES:
             return self.data(json.loads(swapped(json.dumps(OVERRIDES[url.path](flat), default=str))))
         if url.path.startswith("/api/workspace/"):

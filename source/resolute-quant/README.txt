@@ -19,8 +19,10 @@ demo_paper.py      Added 30 Nov 2026. A fictional paper book: the demo's generat
                    in the demo's temporary folder, and a few weeks of paper orders go through the terminal's own
                    paper desk and risk engine, so the bot tiles, the Bots page and the Portfolio page are its real
                    code on invented data. The FA tile's statements are invented outright.
-capture_terminal.mjs  Takes the 30 Nov screenshots (panel frame, light theme, PESTLE, desks, portfolio) with headless Edge:
-                   node capture_terminal.mjs <python.exe> <terminal checkout with the new UI> <output folder>
+demo_bots.py       Simulated BYOK agent desks for the screenshots: each desk gets a model and a checked key, and every
+                   paper order is preceded by a replayed desk cycle in the ledger. No model is called and no key exists.
+capture_terminal.mjs  Takes the 30 Nov screenshots (panel frame, light theme, PESTLE, desks, portfolio, bot office) with headless Edge:
+                   node capture_terminal.mjs <python.exe> <terminal checkout with the new UI> <output folder> [office]
 simulate_folds.py  Produces the numbers for the 3D chart: the planned evaluation method run on
                    simulated returns only, with a fixed seed.
 
