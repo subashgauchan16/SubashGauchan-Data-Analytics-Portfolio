@@ -509,15 +509,16 @@
 
   <figure class="rq-shot reveal">
     <div class="rq-frame">
-      <img loading="lazy" src="../../assets/img/rq/workspace-bots.webp" width="1600" height="1000" alt="Bot office screenshot with simulated data: a 3D office with labelled desks, a desk detail panel and an office log.">
+      <img loading="lazy" src="../../assets/img/rq/terminal-bots-office-dark.webp" width="1600" height="1000" alt="The bot office with simulated data: a 3D floor plan with a trading floor of robot desks, a vault, a data room, an order gate, a manager office and a lounge, with a table of every desk, where it sits, what it is doing and its state.">
     </div>
     <figcaption>
       <h3>The bot office</h3>
-      <p>Each desk stands for one program, and lights up only when that program is actually working.</p>
+      <p>The BOTS tab's Office view: the whole bot team as a 3D office floor, rebuilt in late November. Each robot is one program, and it lights up only from that program's real state.</p>
       <ul class="rq-list">
-        <li><b>Real programs only.</b> The data pipeline, forecaster and validator are real. Dark desks with a dashed outline are planned and do nothing yet.</li>
-        <li><b>Office log.</b> Each program's own latest line. A message to an AI model sends only a few coarse figures, never raw market data.</li>
-        <li><b>Gates and controls.</b> Below the office: the gates every bot must pass, the safety controls and the evaluation targets.</li>
+        <li><b>Rooms with jobs.</b> Bots work on the trading floor. The vault holds the keys, the data room holds the model registry, and the order gate is where the risk officer blocks real orders. Desks with nothing to do wait in the lounge.</li>
+        <li><b>Five states only.</b> Working, idle, stale, blocked or planned, read from the terminal every ten seconds. A room with no feed yet says so.</li>
+        <li><b>The same floor as a table.</b> Beside the floor, every desk with where it sits, what it is doing, its state and its AI model. None has a model yet.</li>
+        <li><b>Paper only.</b> The office can't place, approve or cancel an order.</li>
       </ul>
     </figcaption>
   </figure>

@@ -1,7 +1,7 @@
 /* Captures the 30 Nov 2026 screenshots (panel frame, light theme, PESTLE rebuild) from the simulated backend
  * (demo_workspace.py with demo_pestle.py), using headless Edge. Every value on screen is invented.
  *
- *   node capture_terminal.mjs <python.exe> <terminal checkout with the new UI> <output folder>
+ *   node capture_terminal.mjs <python.exe> <terminal checkout with the new UI> <output folder> [office]
  */
 import { spawn, spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const [python, checkout, out] = process.argv.slice(2);
+const [python, checkout, out, ONLY] = process.argv.slice(2);   // ONLY = "office" takes just the bot office shot
 const PORT = 8797, DEBUG = 9337, W = 1600, H = 1000;
 const EDGE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -68,6 +68,15 @@ async function main() {
   await send("Page.addScriptToEvaluateOnNewDocument", { source: SEED });
   await send("Page.navigate", { url: `http://127.0.0.1:${PORT}/#overview` });
   await sleep(14000);
+  if (ONLY !== "office") await everything();
+  // the BOTS tab's Office view: the 3D bot office, lit only from each program's state in the demo backend
+  await run(`window.dispatchEvent(new CustomEvent('rq:botsview',{detail:'office'}));location.hash='bots';return 1`);
+  await run(`for(let i=0;i<60&&!document.querySelector('#botsoffice canvas');i++)await new Promise(r=>setTimeout(r,500));return !!document.querySelector('#botsoffice canvas')`);
+  await sleep(12000);
+  await shot("terminal-bots-office-dark");
+}
+
+async function everything() {
   await shot("terminal-desk-dark");
   await theme("light"); await sleep(2500);
   await shot("terminal-desk-light");
