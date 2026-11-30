@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="../../assets/css/rq-logo.css">
   <link rel="stylesheet" href="../../assets/css/rq-method.css">
   <link rel="stylesheet" href="../../assets/css/resolute-quant.css">
+  <link rel="stylesheet" href="../../assets/css/theme-swap.css">
   <link rel="canonical" href="https://subashgauchan16.github.io/SubashGauchan-Data-Analytics-Portfolio/projects/resolute-quant/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Subash Gauchan | Data Analytics Portfolio">
@@ -340,11 +341,11 @@
   <p class="eyebrow">09 · Built since</p>
   <h2 class="reveal">From a price screen to a research workspace</h2>
   <p class="lead reveal">The terminal now has a research workspace with sections for forecasts, models, risk, news, company analysis and data sources. The first three screens below were built in late November and are in review; the five after them show the bots, the paper desk, the portfolio, company revenue and the watchlist; the last four came earlier.</p>
-  <div class="note reveal"><strong>How these were made.</strong> Each screenshot runs the terminal's own front end on prices generated from a seeded random walk, for fictional companies, with invented documents, paper trades, statements and simulated country figures. The paper trades went through the terminal's own paper desk and risk engine. Panels that need saved research results show invented placeholders, or say they are unavailable. A banner marks every screen. None of it is real market data or a real model result.</div>
+  <div class="note reveal"><strong>How these were made.</strong> Each screenshot runs the terminal's own front end on prices generated from a seeded random walk, for fictional companies, with invented documents, paper trades, statements and simulated country figures. The paper trades went through the terminal's own paper desk and risk engine. The agent desks' calls are replayed, and no model is called. Each screen is shown in the dark and the light theme. Panels that need saved research results show invented placeholders, or say they are unavailable. A banner marks every screen. None of it is real market data or a real model result.</div>
 
   <figure class="rq-shot reveal">
     <div class="rq-frame">
-      <img loading="lazy" src="../../assets/img/rq/pestle-world-dark.webp" width="1600" height="1000" alt="PESTLE world view with simulated values: a world map coloured by yearly inflation, layer buttons for the six factors, a ranked list of countries, a country card and a fictional company's sentences naming each country.">
+      <img loading="lazy" src="../../assets/img/rq/pestle-world-dark.webp" data-light="../../assets/img/rq/pestle-world-light.webp" width="1600" height="1000" alt="PESTLE world view with simulated values: a world map coloured by yearly inflation, layer buttons for the six factors, a ranked list of countries, a country card and a fictional company's sentences naming each country.">
     </div>
     <figcaption>
       <h3>PESTLE as a world view</h3>
@@ -359,7 +360,7 @@
   </figure>
   <figure class="rq-shot reveal">
     <div class="rq-frame">
-      <img loading="lazy" src="../../assets/img/rq/pestle-signals-dark.webp" width="1600" height="1000" alt="Signals with fictional data: green and red bubbles for topics in a fictional annual report, top-ten lists of upbeat and troubled topics, the sentences behind one topic and a stacked area chart of how much each factor is written about.">
+      <img loading="lazy" src="../../assets/img/rq/pestle-signals-dark.webp" data-light="../../assets/img/rq/pestle-signals-light.webp" width="1600" height="1000" alt="Signals with fictional data: green and red bubbles for topics in a fictional annual report, top-ten lists of upbeat and troubled topics, the sentences behind one topic and a stacked area chart of how much each factor is written about.">
     </div>
     <figcaption>
       <h3>Signals and factors over time</h3>
@@ -374,14 +375,14 @@
   </figure>
   <figure class="rq-shot reveal">
     <div class="rq-frame">
-      <img loading="lazy" src="../../assets/img/rq/terminal-desk-light.webp" width="1600" height="1000" alt="The research workspace in the light theme, with simulated data: a system pulse row, a readout and a daily chart drawn on light backgrounds.">
+      <img loading="lazy" src="../../assets/img/rq/terminal-desk-dark.webp" data-light="../../assets/img/rq/terminal-desk-light.webp" width="1600" height="1000" alt="The research workspace with simulated data, in the dark and the light theme: a system pulse row, a readout and a daily chart.">
     </div>
     <figcaption>
       <h3>One panel system, two themes</h3>
       <p>Every panel now shares one frame and one set of colour tokens.</p>
       <ul class="rq-list">
         <li><b>Panel frame.</b> A title, a source chip that says where the figures came from and how old they are, and a short note behind the info button.</li>
-        <li><b>Light and dark.</b> Charts redraw in the chosen theme rather than staying black.</li>
+        <li><b>Light and dark.</b> Charts redraw in the chosen theme rather than staying black. Every screenshot in this section shows both: drag the divider, or press Dark, Both or Light.</li>
         <li><b>Panels you arrange.</b> On the PESTLE page, panels can be dragged, resized, maximised and moved with the keyboard.</li>
         <li><b>Built, in review.</b> Waiting for review before it joins the main version.</li>
       </ul>
@@ -390,13 +391,13 @@
 
   <figure class="rq-shot reveal">
     <div class="rq-frame">
-      <img loading="lazy" src="../../assets/img/rq/terminal-bots-desk-dark.webp" width="1600" height="1000" alt="The BOTS desk with simulated data: the bot pipeline, the bot profit and loss tile, every paper buy and sell, a price chart with fill markers, the event tape and working orders.">
+      <img loading="lazy" src="../../assets/img/rq/terminal-bots-desk-dark.webp" data-light="../../assets/img/rq/terminal-bots-desk-light.webp" width="1600" height="1000" alt="The BOTS desk with simulated data: the bot pipeline, the bot profit and loss tile, every paper buy and sell, a price chart with fill markers, the event tape and working orders.">
     </div>
     <figcaption>
       <h3>Bot tiles</h3>
       <p>One desk layout for the bots: six tiles that each answer one question.</p>
       <ul class="rq-list">
-        <li><b>Bot pipeline.</b> The signal, analyst, portfolio and execution desks and the manager, each with its model, key and record. The AI desks stay off until the data provider approves in writing.</li>
+        <li><b>Bot pipeline.</b> The signal, analyst, portfolio and execution desks and the manager, each with its model, key and record. Shown here at work with simulated agents; in the real terminal the AI desks stay off until the data provider approves in writing.</li>
         <li><b>Bot P&L.</b> Realised and unrealised profit from the paper ledger, valued at stored closes, for today, a week, a month or all of it.</li>
         <li><b>Buys and sells.</b> Every paper fill joined to its order, and marked on the price chart.</li>
         <li><b>Event tape.</b> Every line the ledger recorded: the risk engine's approval, the order, the fill.</li>
@@ -405,7 +406,22 @@
   </figure>
   <figure class="rq-shot reveal">
     <div class="rq-frame">
-      <img loading="lazy" src="../../assets/img/rq/terminal-bots-page-dark.webp" width="1600" height="1000" alt="The Bots page with simulated data: the paper trading desk's equity, buying power, exposure and open positions, the five bot desks switched off, an order ticket and a kill switch.">
+      <img loading="lazy" src="../../assets/img/rq/terminal-bots-pipeline-dark.webp" data-light="../../assets/img/rq/terminal-bots-pipeline-light.webp" width="1600" height="1000" alt="The bot pipeline tile with simulated agents: signal, analyst, portfolio and execution desks and a manager, each on a model with a saved, checked key, with its last call and calls today, the order gate between them, and counts between the stages.">
+    </div>
+    <figcaption>
+      <h3>Agent desks, with your own keys</h3>
+      <p>The bot pipeline filling the desk, with every agent at work. Each desk runs on a model you bring your own key for (BYOK): Claude, Gemini, OpenAI, Grok or Kimi.</p>
+      <ul class="rq-list">
+        <li><b>One cycle.</b> The signal desk picks the forecasts that matter, the analyst can veto, the portfolio desk proposes weights inside the limits, and the execution desk confirms each order.</li>
+        <li><b>The code decides.</b> Every order still passes the order gate, where the risk engine has the final say. The manager can pause trading, never start it.</li>
+        <li><b>Every call recorded.</b> Each desk call goes into the ledger with its model and outcome, and a reply that fails its format is asked again, never acted on.</li>
+        <li><b>Simulated here.</b> The calls in this screenshot are replayed on fictional data, and no model is called. In the real terminal the agent desks stay off until the data provider approves in writing.</li>
+      </ul>
+    </figcaption>
+  </figure>
+  <figure class="rq-shot reveal">
+    <div class="rq-frame">
+      <img loading="lazy" src="../../assets/img/rq/terminal-bots-page-dark.webp" data-light="../../assets/img/rq/terminal-bots-page-light.webp" width="1600" height="1000" alt="The Bots page with simulated data: the paper trading desk's equity, buying power, exposure and open positions, the five agent desks on simulated keys, an order ticket and a kill switch.">
     </div>
     <figcaption>
       <h3>The paper trading desk</h3>
@@ -419,7 +435,7 @@
   </figure>
   <figure class="rq-shot reveal">
     <div class="rq-frame">
-      <img loading="lazy" src="../../assets/img/rq/terminal-portfolio-dark.webp" width="1600" height="1000" alt="The Portfolio page with simulated data: net asset value, cash, unrealised and realised profit, day change, maximum drawdown and beta, a heat map of holdings and an allocation ring by industry.">
+      <img loading="lazy" src="../../assets/img/rq/terminal-portfolio-dark.webp" data-light="../../assets/img/rq/terminal-portfolio-light.webp" width="1600" height="1000" alt="The Portfolio page with simulated data: net asset value, cash, unrealised and realised profit, day change, maximum drawdown and beta, a heat map of holdings and an allocation ring by industry.">
     </div>
     <figcaption>
       <h3>Portfolio</h3>
@@ -433,7 +449,7 @@
   </figure>
   <figure class="rq-shot reveal">
     <div class="rq-frame">
-      <img loading="lazy" src="../../assets/img/rq/terminal-fa-dark.webp" width="1600" height="1000" alt="The financial analysis tile with invented statements: ten years of revenue as bars, and the income statement with growth.">
+      <img loading="lazy" src="../../assets/img/rq/terminal-fa-dark.webp" data-light="../../assets/img/rq/terminal-fa-light.webp" width="1600" height="1000" alt="The financial analysis tile with invented statements: ten years of revenue as bars, and the income statement with growth.">
     </div>
     <figcaption>
       <h3>Company revenue and statements</h3>
@@ -447,7 +463,7 @@
   </figure>
   <figure class="rq-shot reveal">
     <div class="rq-frame">
-      <img loading="lazy" src="../../assets/img/rq/terminal-markets-dark.webp" width="1600" height="1000" alt="The Markets page with simulated data: a watchlist of fictional companies with sparklines, a candlestick chart, a company profile and placeholder headlines.">
+      <img loading="lazy" src="../../assets/img/rq/terminal-markets-dark.webp" data-light="../../assets/img/rq/terminal-markets-light.webp" width="1600" height="1000" alt="The Markets page with simulated data: a watchlist of fictional companies with sparklines, a candlestick chart, a company profile and placeholder headlines.">
     </div>
     <figcaption>
       <h3>Watchlist and markets</h3>
@@ -509,7 +525,7 @@
 
   <figure class="rq-shot reveal">
     <div class="rq-frame">
-      <img loading="lazy" src="../../assets/img/rq/terminal-bots-office-dark.webp" width="1600" height="1000" alt="The bot office with simulated data: a 3D floor plan with a trading floor of robot desks, a vault, a data room, an order gate, a manager office and a lounge, with a table of every desk, where it sits, what it is doing and its state.">
+      <img loading="lazy" src="../../assets/img/rq/terminal-bots-office-dark.webp" data-light="../../assets/img/rq/terminal-bots-office-light.webp" width="1600" height="1000" alt="The bot office with simulated data: a 3D floor plan with a trading floor of robot desks, a vault, a data room, an order gate, a manager office and a lounge, with a table of every desk, where it sits, what it is doing and its state.">
     </div>
     <figcaption>
       <h3>The bot office</h3>
@@ -517,7 +533,7 @@
       <ul class="rq-list">
         <li><b>Rooms with jobs.</b> Bots work on the trading floor. The vault holds the keys, the data room holds the model registry, and the order gate is where the risk officer blocks real orders. Desks with nothing to do wait in the lounge.</li>
         <li><b>Five states only.</b> Working, idle, stale, blocked or planned, read from the terminal every ten seconds. A room with no feed yet says so.</li>
-        <li><b>The same floor as a table.</b> Beside the floor, every desk with where it sits, what it is doing, its state and its AI model. None has a model yet.</li>
+        <li><b>The same floor as a table.</b> Beside the floor, every desk with where it sits, what it is doing, its state and its AI model. In this screenshot the five agent desks run as a simulation, and no model is called.</li>
         <li><b>Paper only.</b> The office can't place, approve or cancel an order.</li>
       </ul>
     </figcaption>
@@ -758,6 +774,7 @@
   <script src="../../assets/js/shell.js"></script>
   <script src="../../assets/js/rq-logo.js"></script>
   <script src="../../assets/js/forecast-3d.js"></script>
+  <script src="../../assets/js/theme-swap.js" defer></script>
   <script>
 (function(){
 document.documentElement.classList.add('js');
