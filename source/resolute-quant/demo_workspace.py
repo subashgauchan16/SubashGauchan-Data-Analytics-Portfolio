@@ -30,6 +30,8 @@ os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
 sys.dont_write_bytecode = True
 
 import market_data as md  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import demo_pestle  # noqa: E402  the fictional PESTLE page (30 Nov 2026)
 import research_status as rs  # noqa: E402
 
 # ---------------------------------------------------------------- nothing real is read
@@ -46,11 +48,14 @@ def guard(event, args):
         path = Path(os.fsdecode(args[0])).resolve()
     except (OSError, ValueError):
         return
-    if any(path == r or r in path.parents for r in REFUSED) or any(n in path.name.lower() for n in REFUSED_NAMES):
+    source = path.suffix in (".py", ".pyc") and ROOT in path.parents   # the terminal's own code, e.g. providers/credentials.py, is not a secret
+    if any(path == r or r in path.parents for r in REFUSED) or (not source and any(n in path.name.lower() for n in REFUSED_NAMES)):
         raise PermissionError(f"The demo never opens {path.name}.")
 
 
 sys.addaudithook(guard)
+import demo_paper  # noqa: E402  fictional paper book, portfolio and statements (30 Nov 2026)
+demo_paper.prepare(EMPTY)
 rs._data_folder = lambda: EMPTY
 rs.research_market_folder = lambda: EMPTY / "market"
 rs._ledger_path = lambda: EMPTY / "ledger.sqlite"
@@ -71,7 +76,7 @@ STEP = {"1M": 60_000, "5M": 300_000, "15M": 900_000, "1H": 3_600_000}
 
 
 def swapped(text):
-    for old, new in TEXT_SWAPS:
+    for old, new in demo_pestle.TEXT_SWAPS + TEXT_SWAPS:
         text = text.replace(old, new)
     return text
 
@@ -142,6 +147,10 @@ for attr in ("regime_file", "montecarlo_file", "portfolio_record_file", "candida
 space.model_fetch = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("No model is called in the demo."))
 
 UNAVAILABLE = {"available": False, "reason": "Not part of this simulation: it needs saved research results."}
+demo_paper.fill_store(md, SIM, COMPANIES, CAL)
+import paper_desk  # noqa: E402
+import paper_portfolio  # noqa: E402
+PAPER_ORDERS = demo_paper.trade(paper_desk, {s: [(b['time_ms'], round(b['close'], 2)) for b in SIM.bars(s, '1D')] for s in COMPANIES}, CAL)
 
 
 def dial(symbol):
@@ -185,6 +194,16 @@ OVERRIDES = {
     "/api/workspace/volatility_evaluation": lambda q: {"available": False, "reason": "Simulated: no evaluation is shown."},
     "/api/workspace/bot-connections": lambda q: {"bots": [], "note": "No keys exist in the demo."},
     "/api/workspace/live": lambda q: {"streaming": False, "symbols": [], "state": "demo"},
+    "/api/company/pestle": lambda q: demo_pestle.board(q.get("symbol", "ATLAS").upper()),
+    "/api/world/macro": lambda q: demo_pestle.macro(ROOT),
+    "/api/company/data": lambda q: {"available": False, "reason": "Not part of this simulation: the stored records are real filings."},
+    "/api/data/coverage": lambda q: {"available": False, "reason": "Not part of this simulation."},
+    "/api/paper/agents": lambda q: paper_desk.desk.view(),
+    "/api/paper/pnl": lambda q: paper_desk.desk.pnl(q.get("range", "all"))[0],
+    "/api/paper/trades": lambda q: paper_desk.desk.trades(q.get("symbol", ""), q.get("side", ""))[0],
+    "/api/portfolio/view": lambda q: paper_portfolio.view(q.get("range", "ALL").upper(), q.get("bench", "EW").upper(), None, demo_paper.sectors()),
+    "/api/portfolio/transactions": lambda q: paper_portfolio.transactions_view(q.get("type", "").lower(), q.get("symbol", "").upper(), None),
+    "/api/company/financials": lambda q: demo_paper.statements(q.get("symbol", "ATLAS").upper(), COMPANIES.get(q.get("symbol", "ATLAS").upper(), ("Fictional",))[0]),
 }
 
 
@@ -271,7 +290,7 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == "/api/office-log":
             return self.data({"messages": []})
         if url.path in OVERRIDES:
-            return self.data(OVERRIDES[url.path](flat))
+            return self.data(json.loads(swapped(json.dumps(OVERRIDES[url.path](flat), default=str))))
         if url.path.startswith("/api/workspace/"):
             if flat.get("symbol") and flat["symbol"].upper() not in COMPANIES:
                 return self.data({"error": "Only the fictional companies exist in the demo."}, 404)
@@ -301,4 +320,5 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     print(f"Simulated workspace at http://127.0.0.1:{PORT}/#overview", flush=True)
+    print("Fictional paper orders:", PAPER_ORDERS, flush=True)
     ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()

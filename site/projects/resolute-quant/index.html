@@ -63,11 +63,11 @@
 <section id="overview">
   <p class="eyebrow">At a glance</p>
   <h2>A working terminal, and research held to a standard.</h2>
-  <p class="lead">The terminal runs today on my own computer. The research on top of it is slower by design: each idea must pass a test it has never seen before it can be built on. Figures are as of 12 November 2026.</p>
+  <p class="lead">The terminal runs today on my own computer. The research on top of it is slower by design: each idea must pass a test it has never seen before it can be built on. Figures are as of 30 November 2026.</p>
   <div class="facts">
-    <div class="fact"><b>1,938</b><span>Automated software tests passing</span></div>
-    <div class="fact"><b>9</b><span>Stage gates, one passed so far</span></div>
-    <div class="fact"><b>7</b><span>Price-direction models tested, none passed</span></div>
+    <div class="fact"><b>2 of 9</b><span>Stage gates passed: charter and foundation</span></div>
+    <div class="fact"><b>13</b><span>Forecasting experiments run under fixed pass marks</span></div>
+    <div class="fact"><b>1</b><span>Passed its development tests, now on a forward record</span></div>
     <div class="fact"><b>0</b><span>Orders placed, by design</span></div>
   </div>
   <div class="note"><strong>Why no market figures appear here.</strong> The data providers' terms do not allow their data, or results derived from it, to be shown publicly. This page describes the method and the outcomes in words, and shows no prices or performance numbers.</div>
@@ -91,9 +91,9 @@
   <h2>Mostly that ideas fail an honest test</h2>
   <p class="lead">That is the useful part. A recorded failure stops time and money being spent on something that never worked.</p>
   <div class="rq-found">
-    <div><small>Price direction</small><h3>Will the price rise or fall?</h3><p>Seven models were tested across two experiments, from simple statistics to gradient boosting and a small neural network. After costs, none was better than doing nothing.</p><span class="rq-status none">No edge found</span></div>
-    <div><small>Volatility</small><h3>How much will prices move?</h3><p>One simple blend of two forecasts looked better than the standard benchmark on past data. Past data flatters, so this counts as a lead and nothing more until it is tested on data it has never seen.</p><span class="rq-status open">Promising, unproven</span></div>
-    <div><small>Trading bots</small><h3>Should anything trade?</h3><p>No trading bot exists and no order code has been written. Nothing is built on a forecast until that forecast has passed its test, and any live step would need separate approval.</p><span class="rq-status safe">Not built, on purpose</span></div>
+    <div><small>Price direction</small><h3>Will the price rise or fall?</h3><p>Models from simple statistics to gradient boosting and neural networks were tested, then repaired and regularised where reviews found faults, and tried again with a no-trade band. After costs, none was better than doing nothing.</p><span class="rq-status none">No edge found</span></div>
+    <div><small>Volatility</small><h3>How much will prices move?</h3><p>A simple blend of two volatility forecasts, used as a weekly risk limit, passed every development test on 19 November: the first pass in the project. Past data flatters, so it is now frozen and recorded week by week before anything is claimed.</p><span class="rq-status open">Passed development, unproven</span></div>
+    <div><small>Trading bots</small><h3>Should anything trade?</h3><p>A paper trading desk exists, and its risk engine has the final say. Real orders are blocked in code. No bot trades on a forecast until that forecast has passed its test, and any live step would need separate approval.</p><span class="rq-status safe">Paper only, on purpose</span></div>
   </div>
 </section>
 
@@ -190,6 +190,7 @@
       </div>
     </div>
     <p class="rqm-note">After the last gate, the project keeps operating and improving in the same PDCA cycles.</p>
+    <div class="note reveal"><strong>Where it stands, 30 November 2026.</strong> G1, charter approved, passed on 11 November. G2, foundation proven, passed on 25 November, after an independent review and my sign-off: every test suite runs on CI and fails loudly, the main branch is protected, dependencies are locked and audited, and the desktop app builds cleanly. Stage 3 waits for the data providers' written replies; stage 6, the platform, is in progress.</div>
 
     <h3 class="rqm-h">What can happen at a gate</h3>
     <ul class="rqm-outcomes reveal">
@@ -338,9 +339,125 @@
 <section id="workspace">
   <p class="eyebrow">09 · Built since</p>
   <h2 class="reveal">From a price screen to a research workspace</h2>
-  <p class="lead reveal">The terminal now has a research workspace with sections for forecasts, models, risk, news, company analysis and data sources. These four screens are the newest parts.</p>
-  <div class="note reveal"><strong>How these were made.</strong> Each screenshot runs the terminal's own backend code on prices generated from a seeded random walk, for fictional companies. Panels that need saved research results show invented placeholders, or say they are unavailable. A banner marks every screen. None of it is real market data or a real model result.</div>
+  <p class="lead reveal">The terminal now has a research workspace with sections for forecasts, models, risk, news, company analysis and data sources. The first three screens below were built in late November and are in review; the five after them show the bots, the paper desk, the portfolio, company revenue and the watchlist; the last four came earlier.</p>
+  <div class="note reveal"><strong>How these were made.</strong> Each screenshot runs the terminal's own front end on prices generated from a seeded random walk, for fictional companies, with invented documents, paper trades, statements and simulated country figures. The paper trades went through the terminal's own paper desk and risk engine. Panels that need saved research results show invented placeholders, or say they are unavailable. A banner marks every screen. None of it is real market data or a real model result.</div>
 
+  <figure class="rq-shot reveal">
+    <div class="rq-frame">
+      <img loading="lazy" src="../../assets/img/rq/pestle-world-dark.webp" width="1600" height="1000" alt="PESTLE world view with simulated values: a world map coloured by yearly inflation, layer buttons for the six factors, a ranked list of countries, a country card and a fictional company's sentences naming each country.">
+    </div>
+    <figcaption>
+      <h3>PESTLE as a world view</h3>
+      <p>Rebuilt from a design prototype: the six PESTLE factors as layers of country measures, on a flat map or a globe.</p>
+      <ul class="rq-list">
+        <li><b>Layers and measures.</b> Political stability, inflation, growth, currency, jobs, internet use, rule of law, emissions and more, for every country, with a year slider.</li>
+        <li><b>The company on the map.</b> Countries its own documents name are outlined, and the sentences that name them sit behind small markers.</li>
+        <li><b>Honest gaps.</b> Measures with no licensed source, such as policy rates and bond yields, say so instead of showing a number.</li>
+        <li><b>Built, in review.</b> In the live terminal the country figures are the World Bank's. Here they are simulated, like everything else on screen.</li>
+      </ul>
+    </figcaption>
+  </figure>
+  <figure class="rq-shot reveal">
+    <div class="rq-frame">
+      <img loading="lazy" src="../../assets/img/rq/pestle-signals-dark.webp" width="1600" height="1000" alt="Signals with fictional data: green and red bubbles for topics in a fictional annual report, top-ten lists of upbeat and troubled topics, the sentences behind one topic and a stacked area chart of how much each factor is written about.">
+    </div>
+    <figcaption>
+      <h3>Signals and factors over time</h3>
+      <p>What the latest annual report talks about, and how its attention has moved year by year.</p>
+      <ul class="rq-list">
+        <li><b>Green and red topics.</b> Bubble size is how many sentences mention a topic; green means the writing about it leans upbeat, red that it leans troubled.</li>
+        <li><b>The sentences behind them.</b> Choose a topic and its sentences appear underneath, each with its source.</li>
+        <li><b>Not a trading signal.</b> A fixed, visible word list reads the tone. It describes how the company writes, nothing more.</li>
+        <li><b>Chart, table or pairs.</b> A stacked area chart of the six factors, the same numbers as a table, and how often two factors share a sentence.</li>
+      </ul>
+    </figcaption>
+  </figure>
+  <figure class="rq-shot reveal">
+    <div class="rq-frame">
+      <img loading="lazy" src="../../assets/img/rq/terminal-desk-light.webp" width="1600" height="1000" alt="The research workspace in the light theme, with simulated data: a system pulse row, a readout and a daily chart drawn on light backgrounds.">
+    </div>
+    <figcaption>
+      <h3>One panel system, two themes</h3>
+      <p>Every panel now shares one frame and one set of colour tokens.</p>
+      <ul class="rq-list">
+        <li><b>Panel frame.</b> A title, a source chip that says where the figures came from and how old they are, and a short note behind the info button.</li>
+        <li><b>Light and dark.</b> Charts redraw in the chosen theme rather than staying black.</li>
+        <li><b>Panels you arrange.</b> On the PESTLE page, panels can be dragged, resized, maximised and moved with the keyboard.</li>
+        <li><b>Built, in review.</b> Waiting for review before it joins the main version.</li>
+      </ul>
+    </figcaption>
+  </figure>
+
+  <figure class="rq-shot reveal">
+    <div class="rq-frame">
+      <img loading="lazy" src="../../assets/img/rq/terminal-bots-desk-dark.webp" width="1600" height="1000" alt="The BOTS desk with simulated data: the bot pipeline, the bot profit and loss tile, every paper buy and sell, a price chart with fill markers, the event tape and working orders.">
+    </div>
+    <figcaption>
+      <h3>Bot tiles</h3>
+      <p>One desk layout for the bots: six tiles that each answer one question.</p>
+      <ul class="rq-list">
+        <li><b>Bot pipeline.</b> The signal, analyst, portfolio and execution desks and the manager, each with its model, key and record. The AI desks stay off until the data provider approves in writing.</li>
+        <li><b>Bot P&L.</b> Realised and unrealised profit from the paper ledger, valued at stored closes, for today, a week, a month or all of it.</li>
+        <li><b>Buys and sells.</b> Every paper fill joined to its order, and marked on the price chart.</li>
+        <li><b>Event tape.</b> Every line the ledger recorded: the risk engine's approval, the order, the fill.</li>
+      </ul>
+    </figcaption>
+  </figure>
+  <figure class="rq-shot reveal">
+    <div class="rq-frame">
+      <img loading="lazy" src="../../assets/img/rq/terminal-bots-page-dark.webp" width="1600" height="1000" alt="The Bots page with simulated data: the paper trading desk's equity, buying power, exposure and open positions, the five bot desks switched off, an order ticket and a kill switch.">
+    </div>
+    <figcaption>
+      <h3>The paper trading desk</h3>
+      <p>Where the bots and my own paper orders share one account and one set of limits.</p>
+      <ul class="rq-list">
+        <li><b>Paper only.</b> A mock broker on my own computer. No order can reach a real broker.</li>
+        <li><b>One risk engine.</b> Manual orders go through the same checks as the bots: position size, total exposure, daily loss and drawdown.</li>
+        <li><b>A kill switch.</b> One button stops every order, and the ledger records who pressed it.</li>
+      </ul>
+    </figcaption>
+  </figure>
+  <figure class="rq-shot reveal">
+    <div class="rq-frame">
+      <img loading="lazy" src="../../assets/img/rq/terminal-portfolio-dark.webp" width="1600" height="1000" alt="The Portfolio page with simulated data: net asset value, cash, unrealised and realised profit, day change, maximum drawdown and beta, a heat map of holdings and an allocation ring by industry.">
+    </div>
+    <figcaption>
+      <h3>Portfolio</h3>
+      <p>The paper ledger read as a portfolio. It never places or changes an order.</p>
+      <ul class="rq-list">
+        <li><b>The numbers that matter.</b> Net asset value, cash, unrealised and realised profit, the day's change, maximum drawdown, and beta against an equal-weight benchmark.</li>
+        <li><b>Holdings and allocation.</b> A heat map of holdings by day change, profit or size, and an allocation ring by industry.</li>
+        <li><b>Checked.</b> The ledger's hash chain is verified each time, and the page says so.</li>
+      </ul>
+    </figcaption>
+  </figure>
+  <figure class="rq-shot reveal">
+    <div class="rq-frame">
+      <img loading="lazy" src="../../assets/img/rq/terminal-fa-dark.webp" width="1600" height="1000" alt="The financial analysis tile with invented statements: ten years of revenue as bars, and the income statement with growth.">
+    </div>
+    <figcaption>
+      <h3>Company revenue and statements</h3>
+      <p>Financial analysis: the company's own figures as filed with the SEC.</p>
+      <ul class="rq-list">
+        <li><b>Ten years or eight quarters.</b> Income statement, balance sheet, cash flow and ratios, with the chosen line charted.</li>
+        <li><b>Nothing estimated.</b> A line the company doesn't report shows a dash. Figures worked out from reported ones are ringed and say how.</li>
+        <li><b>Invented here.</b> The statements in this screenshot belong to a fictional company.</li>
+      </ul>
+    </figcaption>
+  </figure>
+  <figure class="rq-shot reveal">
+    <div class="rq-frame">
+      <img loading="lazy" src="../../assets/img/rq/terminal-markets-dark.webp" width="1600" height="1000" alt="The Markets page with simulated data: a watchlist of fictional companies with sparklines, a candlestick chart, a company profile and placeholder headlines.">
+    </div>
+    <figcaption>
+      <h3>Watchlist and markets</h3>
+      <p>Many markets at a glance, one in depth.</p>
+      <ul class="rq-list">
+        <li><b>Watchlist.</b> Each company with its price, a sparkline and the day's change, plus a crypto list.</li>
+        <li><b>Chart and profile.</b> Candles at eight timeframes, the session's range and volume, and the company's profile and news.</li>
+      </ul>
+    </figcaption>
+  </figure>
   <figure class="rq-shot reveal">
     <div class="rq-frame">
       <img loading="lazy" src="../../assets/img/rq/workspace-overview.webp" width="1600" height="1000" alt="Workspace screenshot with simulated data: a daily chart with indicators, a readout table, next-day volatility, a live Monte Carlo fan, a regime dial and the bot pipeline.">
@@ -487,7 +604,66 @@
         <li>A comparison on past data has been run and the blend chosen as the candidate.</li>
         <li>The real test is prospective: 78 weeks of forecasts saved before each week, after the design is frozen.</li>
       </ul>
-      <p style="margin:12px 0 0"><span class="tag warn">Not started: design not yet frozen</span></p>
+      <p style="margin:12px 0 0"><span class="tag warn">Not started: design not yet frozen. Its weekly record is built and in review</span></p>
+    </div>
+
+    <div>
+      <h3>7. Next-day volatility with HARQ</h3>
+      <p>Can the volatility model trust yesterday's reading less on days it was measured with more noise?</p>
+      <ul class="rq-list">
+        <li>HARQ weights the daily term by realised quarticity, a measure of how noisy that day's reading was.</li>
+        <li>The same benchmarks and pass marks as experiment 4, EWMA included.</li>
+      </ul>
+      <p style="margin:12px 0 0"><span class="tag warn">Failed: better, without enough evidence</span></p>
+    </div>
+
+    <div>
+      <h3>8. Next-day returns with a no-trade band</h3>
+      <p>Do the direction forecasts survive costs if the book only trades when a forecast is clearly away from zero?</p>
+      <ul class="rq-list">
+        <li>The earlier candidates, holding the position whenever a forecast sits inside the band.</li>
+        <li>The same benchmarks, after costs.</li>
+      </ul>
+      <p style="margin:12px 0 0"><span class="tag warn">Failed: costs still win</span></p>
+    </div>
+
+    <div>
+      <h3>9 to 11. The models, repaired</h3>
+      <p>Investigate, repair, retrain and re-test, without loosening any pass mark.</p>
+      <ul class="rq-list">
+        <li>The 1D network was given a fix for the flaw the forensic checks found.</li>
+        <li>XGBoost and LightGBM were regularised after they were found to overfit. The overfitting went; the edge didn't appear.</li>
+      </ul>
+      <p style="margin:12px 0 0"><span class="tag warn">Failed: repaired, still no edge</span></p>
+    </div>
+
+    <div>
+      <h3>12. Machine learning for next-day volatility</h3>
+      <p>Can the tree models and the network forecast how much a price moves, where they couldn't forecast which way?</p>
+      <ul class="rq-list">
+        <li>The benchmarks and pass marks of experiment 4.</li>
+      </ul>
+      <p style="margin:12px 0 0"><span class="tag warn">Failed: none passed</span></p>
+    </div>
+
+    <div>
+      <h3>13. Sizing positions by forecast risk</h3>
+      <p>Does cutting exposure when risk is forecast high, and raising it when low, make a better portfolio?</p>
+      <ul class="rq-list">
+        <li>The volatility-managed portfolio idea, using the five-day forecasts, against no sizing and sizing by EWMA.</li>
+      </ul>
+      <p style="margin:12px 0 0"><span class="tag warn">Failed: lost to buy-and-hold</span></p>
+    </div>
+
+    <div>
+      <h3>14. Volatility forecasts as weekly risk limits</h3>
+      <p>How much could a position lose this week?</p>
+      <ul class="rq-list">
+        <li>A limit has to be honest (broken about as often as it says), not clustered, and tighter than EWMA's.</li>
+        <li>A blend of EWMA and HAR passed all four marks on past data, and was frozen on 19 November.</li>
+        <li>It is now judged on a forward record, week by week, by rules frozen before any outcome.</li>
+      </ul>
+      <p style="margin:12px 0 0"><span class="tag ill">Passed: development only</span></p>
     </div>
 
   </div>
@@ -496,7 +672,7 @@
   <ul class="rq-list reveal" style="margin-top:10px">
     <li><b>Monte Carlo.</b> Five ways to simulate a company: day-by-day bootstrap, 5-day blocks, normal, Student t and regime-based. A portfolio version simulates all companies together, and a forward record of its ranges started in November 2026.</li>
     <li><b>Risk board.</b> A likelihood-by-impact matrix with fixed cut points, a flag for unusual moves, and correlation heatmaps.</li>
-    <li><b>Paper trading simulator.</b> Built and tested on invented prices only: limits on position size, order value and total exposure, a 5% one-bar loss stop, a 3% daily loss limit, a 10% drawdown limit and a kill switch. It is not connected to any broker or bot.</li>
+    <li><b>Paper trading desk.</b> Limits on position size, order value and total exposure, a 5% one-bar loss stop, a 3% daily loss limit, a 10% drawdown limit and a kill switch, with a risk engine that has the final say. It trades only on paper; real orders are blocked in code.</li>
     <li><b>Forensic checks.</b> Separate tests on invented markets that found one design fault: the convolutional network could not tell how recent a move was, so its result is not counted as evidence.</li>
   </ul>
 </section>
@@ -522,13 +698,15 @@
 <section id="next">
   <p class="eyebrow">12 · The approach from here</p>
   <h2 class="reveal">Predictive models and agent bots, in that order</h2>
-  <p class="lead reveal">The first forecasting experiments have run and failed, which is what honest tests often show. Agents are still the plan. Each stage has to pass before the next begins.</p>
+  <p class="lead reveal">Most forecasting experiments have failed, which is what honest tests often show, and one has passed its development tests. Agents are still the plan. Each stage has to pass before the next begins.</p>
   <div class="rq-plan reveal">
     <div>
       <h3>Predictive models</h3>
       <p>Forecasting comes first, because it can be tested without risking anything.</p>
       <ul class="rq-list">
+        <li>Judge the weekly risk limits on their forward record, by the rules frozen on 19 November.</li>
         <li>Freeze the design of the five-day volatility test, then run it forward for 78 weeks.</li>
+        <li>Clear gate 3: written permission for every data source a model uses.</li>
         <li>Keep beating simple benchmarks first, and allow complex models only if they beat those on unseen data.</li>
         <li>Have every result reviewed independently before it is called proven.</li>
         <li>Find a data vendor whose terms allow model training for the longer history the research needs.</li>
@@ -539,7 +717,7 @@
       <p>Agents come later, and only on top of a forecast that has passed its tests.</p>
       <ul class="rq-list">
         <li>Agents that watch the data, propose an action with their reasoning, and log every decision.</li>
-        <li>Paper trading first: the simulator is built, with loss limits and a kill switch, and waits for review.</li>
+        <li>Paper trading first: the paper desk is built, with loss limits, a kill switch and a risk engine that has the final say.</li>
         <li>Fees, spread and slippage counted in every test, because a gross profit proves little.</li>
         <li>Hard limits on position size and losses, with a stop on stale data and a tested kill switch.</li>
         <li>Real execution only after separate approval, a risk review and monitoring. It is not built.</li>
@@ -552,11 +730,11 @@
   <p class="eyebrow">13 · Limits</p>
   <h2>What this project does not claim</h2>
   <ul class="rq-limits">
-    <li>It is a work in progress. One of nine gates has been passed.</li>
+    <li>It is a work in progress. Two of nine gates have been passed.</li>
     <li>It makes no claim of profit or predictive accuracy. No forecast has yet passed a test on unseen data.</li>
     <li>It places no orders and has no connection to a real-money account.</li>
     <li>The source code and the full plan are private, and no market data or performance figures are published.</li>
-    <li>Two acceptance checks remain open: frame smoothness under load, and a memory growth limit.</li>
+    <li>The newest screens, the panel system and the PESTLE world view, are built but still in review.</li>
     <li>It has not been tested on other computers, or against a real provider outage. The live terminal runs on my own computer; it is not a hosted service.</li>
     <li>The word "trade" in the logo is branding. The terminal places no orders.</li>
     <li>Nothing here is investment advice.</li>
