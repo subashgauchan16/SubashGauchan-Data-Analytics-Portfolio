@@ -15,7 +15,11 @@ demo_pestle.py     Added 30 Nov 2026. The PESTLE page for demo_workspace.py: a f
                    Holdings), invented sentences, counts and emission figures, and simulated values for every
                    country on the world map from a seeded random walk. The page's World Bank wording is replaced
                    so nothing reads as a real figure. It reads no file and contacts no provider.
-capture_terminal.mjs  Takes the 30 Nov screenshots (panel frame, light theme, PESTLE) with headless Edge:
+demo_paper.py      Added 30 Nov 2026. A fictional paper book: the demo's generated daily bars go into a price store
+                   in the demo's temporary folder, and a few weeks of paper orders go through the terminal's own
+                   paper desk and risk engine, so the bot tiles, the Bots page and the Portfolio page are its real
+                   code on invented data. The FA tile's statements are invented outright.
+capture_terminal.mjs  Takes the 30 Nov screenshots (panel frame, light theme, PESTLE, desks, portfolio) with headless Edge:
                    node capture_terminal.mjs <python.exe> <terminal checkout with the new UI> <output folder>
 simulate_folds.py  Produces the numbers for the 3D chart: the planned evaluation method run on
                    simulated returns only, with a fixed seed.
