@@ -1,0 +1,100 @@
+/* Captures the 30 Nov 2026 screenshots (panel frame, light theme, PESTLE rebuild) from the simulated backend
+ * (demo_workspace.py with demo_pestle.py), using headless Edge. Every value on screen is invented.
+ *
+ *   node capture_terminal.mjs <python.exe> <terminal checkout with the new UI> <output folder>
+ */
+import { spawn, spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const [python, checkout, out] = process.argv.slice(2);
+const PORT = 8797, DEBUG = 9337, W = 1600, H = 1000;
+const EDGE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
+const HERE = dirname(fileURLToPath(import.meta.url));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+mkdirSync(out, { recursive: true });
+
+const SEED = `
+try{
+  localStorage.setItem('subash.wsSymbol',JSON.stringify('ATLAS'));
+  localStorage.setItem('subash.wsInterval2',JSON.stringify('1D'));
+  localStorage.setItem('subash.mlist',JSON.stringify(['ATLAS','BOREAL','CORVUS','DRAKE','ELDER','FERRO']));
+  localStorage.setItem('subash.sel',JSON.stringify('ATLAS'));
+  sessionStorage.setItem('rq.introSeen','1');
+}catch(e){}`;
+
+const server = spawn(python, [join(HERE, "demo_workspace.py"), checkout, String(PORT)], { stdio: "ignore", env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" } });
+const profile = mkdtempSync(join(tmpdir(), "rq-capture-"));
+spawn(EDGE, ["--headless=new", `--remote-debugging-port=${DEBUG}`, `--user-data-dir=${profile}`, "--no-first-run", "--disable-extensions", `--window-size=${W},${H}`, "--hide-scrollbars", "--enable-unsafe-swiftshader", "about:blank"], { stdio: "ignore" });
+let id = 0, ws;
+const pending = new Map();
+const send = (method, params = {}) => new Promise((resolve, reject) => {
+  const key = ++id;
+  pending.set(key, { resolve, reject });
+  ws.send(JSON.stringify({ id: key, method, params }));
+});
+const run = async (code) => {
+  const r = await send("Runtime.evaluate", { expression: `(async()=>{${code}})()`, awaitPromise: true, returnByValue: true });
+  if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
+  return r.result.value;
+};
+const shot = async (name, clip) => {
+  const { data } = await send("Page.captureScreenshot", clip ? { format: "png", clip: { ...clip, scale: 1 } } : { format: "png" });
+  writeFileSync(join(out, `${name}.png`), Buffer.from(data, "base64"));
+  console.log("saved", name);
+};
+const size = (height) => send("Emulation.setDeviceMetricsOverride", { width: W, height, deviceScaleFactor: 1, mobile: false });
+const theme = (t) => run(`document.documentElement.dataset.theme='${t}';return 1`);
+const go = async (hash, wait) => { await run(`location.hash='${hash}';return 1`); await sleep(wait); };
+
+async function main() {
+  await sleep(4000);
+  const target = (await (await fetch(`http://127.0.0.1:${DEBUG}/json/list`)).json()).find((x) => x.type === "page");
+  ws = new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((r) => { ws.onopen = r; });
+  ws.onmessage = (e) => {
+    const m = JSON.parse(e.data);
+    if (m.id && pending.has(m.id)) {
+      const p = pending.get(m.id);
+      pending.delete(m.id);
+      m.error ? p.reject(new Error(m.error.message)) : p.resolve(m.result);
+    }
+  };
+  await send("Page.enable");
+  await send("Runtime.enable");
+  await size(H);
+  await send("Page.addScriptToEvaluateOnNewDocument", { source: SEED });
+  await send("Page.navigate", { url: `http://127.0.0.1:${PORT}/#overview` });
+  await sleep(14000);
+  await shot("terminal-desk-dark");
+  await theme("light"); await sleep(2500);
+  await shot("terminal-desk-light");
+  await theme("dark");
+  // PESTLE: scrolled to each part, so the page's own banner stays in every frame
+  await go("pestle", 9000);
+  await run(`for(let i=0;i<30&&!document.querySelector('#pwlands .cty');i++)await new Promise(r=>setTimeout(r,500));return 1`);
+  await sleep(2500);
+  const scrollTo = (sel, pad) => run(`const el=document.querySelector('${sel}');let s=el.parentElement;while(s&&!(s.scrollHeight>s.clientHeight+4&&/auto|scroll/.test(getComputedStyle(s).overflowY)))s=s.parentElement;s=s||document.scrollingElement;s.scrollTop+=el.getBoundingClientRect().top-${pad};return Math.round(el.getBoundingClientRect().top)`);
+  await scrollTo("#px", 182); await sleep(800);
+  await shot("pestle-world-dark");
+  await scrollTo("[data-tile=signals]", 186); await sleep(1500);
+  await shot("pestle-signals-dark");
+  await run(`document.querySelector('.pw-layers button[data-l=L]').click();document.querySelector('.pw-view button[data-v=globe]').click();return 1`);
+  await theme("light"); await scrollTo("#px", 182); await sleep(2500);
+  await shot("pestle-globe-light");
+  await run(`document.querySelector('[data-tv=pairs]').click();return 1`);
+  await scrollTo("[data-tile=signals]", 186); await sleep(1500);
+  await shot("pestle-pairs-light");
+  await run(`document.querySelector('[data-tv=chart]').click();document.querySelector('.pw-view button[data-v=map]').click();return 1`);
+  await theme("dark");
+}
+
+main().catch((e) => console.error(e)).finally(async () => {
+  try { server.kill(); } catch { /* already stopped */ }
+  spawnSync("powershell", ["-NoProfile", "-Command", `Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object { $_.CommandLine -like '*${profile}*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }`]);
+  await sleep(1500);
+  try { rmSync(profile, { recursive: true, force: true }); } catch { /* still held */ }
+  process.exit(0);
+});

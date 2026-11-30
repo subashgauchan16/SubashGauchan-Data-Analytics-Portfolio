@@ -30,6 +30,8 @@ os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
 sys.dont_write_bytecode = True
 
 import market_data as md  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import demo_pestle  # noqa: E402  the fictional PESTLE page (30 Nov 2026)
 import research_status as rs  # noqa: E402
 
 # ---------------------------------------------------------------- nothing real is read
@@ -71,7 +73,7 @@ STEP = {"1M": 60_000, "5M": 300_000, "15M": 900_000, "1H": 3_600_000}
 
 
 def swapped(text):
-    for old, new in TEXT_SWAPS:
+    for old, new in demo_pestle.TEXT_SWAPS + TEXT_SWAPS:
         text = text.replace(old, new)
     return text
 
@@ -185,6 +187,10 @@ OVERRIDES = {
     "/api/workspace/volatility_evaluation": lambda q: {"available": False, "reason": "Simulated: no evaluation is shown."},
     "/api/workspace/bot-connections": lambda q: {"bots": [], "note": "No keys exist in the demo."},
     "/api/workspace/live": lambda q: {"streaming": False, "symbols": [], "state": "demo"},
+    "/api/company/pestle": lambda q: demo_pestle.board(q.get("symbol", "ATLAS").upper()),
+    "/api/world/macro": lambda q: demo_pestle.macro(ROOT),
+    "/api/company/data": lambda q: {"available": False, "reason": "Not part of this simulation: the stored records are real filings."},
+    "/api/data/coverage": lambda q: {"available": False, "reason": "Not part of this simulation."},
 }
 
 

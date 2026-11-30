@@ -11,6 +11,12 @@ demo_workspace.py  Runs the newer research workspace for the screenshots added i
                    they are unavailable. Nothing is fetched from a provider and no model is called.
 capture_workspace.mjs  Takes those four screenshots with headless Edge:
                    node capture_workspace.mjs <python.exe> <private checkout> <output folder>
+demo_pestle.py     Added 30 Nov 2026. The PESTLE page for demo_workspace.py: a fictional company (Atlas
+                   Holdings), invented sentences, counts and emission figures, and simulated values for every
+                   country on the world map from a seeded random walk. The page's World Bank wording is replaced
+                   so nothing reads as a real figure. It reads no file and contacts no provider.
+capture_terminal.mjs  Takes the 30 Nov screenshots (panel frame, light theme, PESTLE) with headless Edge:
+                   node capture_terminal.mjs <python.exe> <terminal checkout with the new UI> <output folder>
 simulate_folds.py  Produces the numbers for the 3D chart: the planned evaluation method run on
                    simulated returns only, with a fixed seed.
 
